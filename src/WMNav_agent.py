@@ -687,7 +687,20 @@ class VLMNavAgent(Agent):
     def _eval_response(self, response: str):
         """Converts the VLM response string into a dictionary, if possible"""
         import re
-        result = re.sub(r"(?<=[a-zA-Z])'(?=[a-zA-Z])", "\\'", response)
+        import json
+        # Strip markdown code blocks (```json ... ```) that gemini-2.5-flash sometimes returns
+        cleaned = re.sub(r'```(?:json)?\s*', '', response)
+        cleaned = cleaned.strip()
+        result = re.sub(r"(?<=[a-zA-Z])'(?=[a-zA-Z])", "\\'", cleaned)
+        # Try JSON parsing first (handles double-quoted keys from newer models)
+        try:
+            # Match outermost { ... } including nested braces
+            json_str = cleaned[cleaned.index('{'):cleaned.rindex('}') + 1]
+            eval_resp = json.loads(json_str)
+            if isinstance(eval_resp, dict):
+                return eval_resp
+        except (json.JSONDecodeError, ValueError):
+            pass
         try:
             eval_resp = ast.literal_eval(result[result.index('{') + 1:result.rindex('}')]) # {{}}
             if isinstance(eval_resp, dict):
@@ -1186,7 +1199,20 @@ class WMNavAgent(VLMNavAgent):
     def _eval_response(self, response: str):
         """Converts the VLM response string into a dictionary, if possible"""
         import re
-        result = re.sub(r"(?<=[a-zA-Z])'(?=[a-zA-Z])", "\\'", response)
+        import json
+        # Strip markdown code blocks (```json ... ```) that gemini-2.5-flash sometimes returns
+        cleaned = re.sub(r'```(?:json)?\s*', '', response)
+        cleaned = cleaned.strip()
+        result = re.sub(r"(?<=[a-zA-Z])'(?=[a-zA-Z])", "\\'", cleaned)
+        # Try JSON parsing first (handles double-quoted keys from newer models)
+        try:
+            # Match outermost { ... } including nested braces
+            json_str = cleaned[cleaned.index('{'):cleaned.rindex('}') + 1]
+            eval_resp = json.loads(json_str)
+            if isinstance(eval_resp, dict):
+                return eval_resp
+        except (json.JSONDecodeError, ValueError):
+            pass
         try:
             eval_resp = ast.literal_eval(result[result.index('{') + 1:result.rindex('}')]) # {{}}
             if isinstance(eval_resp, dict):

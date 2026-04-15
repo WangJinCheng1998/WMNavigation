@@ -20,7 +20,7 @@ agent_cfg:
   vlm_cfg:
     model_cls: GeminiVLM # [GeminiVLM, QwenVLM]
     model_kwargs:
-      model: gemini-2.0-flash # [gemini-1.5-flash, gemini-1.5-pro, gemini-2.0-flash, Qwen/Qwen2.5-VL-3B-Instruct, Qwen/Qwen2.5-VL-7B-Instruct]
+      model: gemini-2.5-flash # [gemini-1.5-flash, gemini-1.5-pro, gemini-2.0-flash, gemini-2.5-flash, Qwen/Qwen2.5-VL-3B-Instruct, Qwen/Qwen2.5-VL-7B-Instruct]
   panoramic_padding: False
 
 sim_cfg:

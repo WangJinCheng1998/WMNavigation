@@ -77,7 +77,9 @@ class GeminiVLM:
                             {"type": "text", "text": text_prompt},
                             {
                                 "type": "image_url",
-                                "image_url": f"data:image/png;base64,{base64_image}",
+                                "image_url": {
+                                    "url": f"data:image/png;base64,{base64_image}"
+                                },
                             },
                         ],
                     }
@@ -85,7 +87,8 @@ class GeminiVLM:
                 max_tokens=500,
                 temperature=0,
                 top_p=1,
-                stream=False  # 是否开启流式输出
+                stream=False,  # 是否开启流式输出
+                extra_body={"reasoning_effort": "none"}
             )
             self.spend += (response.usage.prompt_tokens * self.cost_per_input_token +
                            response.usage.completion_tokens * self.cost_per_output_token)
@@ -106,7 +109,9 @@ class GeminiVLM:
                             {"type": "text", "text": text_prompt},
                             {
                                 "type": "image_url",
-                                "image_url": f"data:image/png;base64,{base64_image}",
+                                "image_url": {
+                                    "url": f"data:image/png;base64,{base64_image}"
+                                },
                             },
                         ],
                     }
@@ -114,7 +119,8 @@ class GeminiVLM:
                 max_tokens=500,
                 temperature=0,
                 top_p=1,
-                stream=False  # 是否开启流式输出
+                stream=False,  # 是否开启流式输出
+                extra_body={"reasoning_effort": "none"}
             )
             self.spend += (response.usage.prompt_tokens * self.cost_per_input_token +
                            response.usage.completion_tokens * self.cost_per_output_token)
